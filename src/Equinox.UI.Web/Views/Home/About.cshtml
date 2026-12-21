@@ -1,0 +1,87 @@
+@{
+    ViewData["Title"] = "Sobre";
+}
+
+<h1>Sobre o Equinox Project</h1>
+<p class="lead">
+    O Equinox Project é um projeto open-source de referência para aplicações .NET bem estruturadas.
+    Esta é uma versão de estudo, usada para explorar a arquitetura e evoluir o código com o Claude Code.
+</p>
+
+<h2 class="mt-4">Principais funcionalidades</h2>
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Clientes</h5>
+                <p class="card-text">
+                    Cadastro, consulta, edição e exclusão de clientes. Cada alteração gera um evento,
+                    e o histórico completo de mudanças de um cliente pode ser consultado.
+                </p>
+                <a asp-area="" asp-controller="Customer" asp-action="Index" class="card-link">Ver a lista de clientes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">API</h5>
+                <p class="card-text">
+                    Os mesmos casos de uso expostos por uma WebAPI protegida por autenticação,
+                    com documentação interativa no Swagger.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">Identity</h5>
+                <p class="card-text">
+                    Registro e login de usuários com ASP.NET Identity. Ações como editar ou excluir
+                    clientes dependem das permissões (claims) de quem está logado.
+                </p>
+                <a asp-area="Identity" asp-page="/Account/Login" class="card-link">Ir para o login</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Arquitetura</h2>
+<ul>
+    <li><strong>DDD</strong> — camadas separadas e regras de negócio concentradas no domínio.</li>
+    <li><strong>CQRS</strong> — comandos (escrita) e consultas (leitura) tratados separadamente, despachados por um mediador.</li>
+    <li><strong>Event Sourcing</strong> — os eventos de cada alteração ficam gravados para auditoria e histórico.</li>
+    <li><strong>FluentValidation</strong> — validação dos comandos antes de chegarem ao domínio.</li>
+</ul>
+
+<h2 class="mt-4">Tecnologias utilizadas</h2>
+<div class="row">
+    <div class="col-md-4">
+        <h5>Plataforma</h5>
+        <ul>
+            <li>.NET 10</li>
+            <li>ASP.NET Core MVC (este site)</li>
+            <li>ASP.NET Core WebAPI</li>
+            <li>Razor e Bootstrap</li>
+        </ul>
+    </div>
+    <div class="col-md-4">
+        <h5>Dados</h5>
+        <ul>
+            <li>Entity Framework Core 10</li>
+            <li>SQL Server ou SQLite</li>
+            <li>Event Store para o histórico de eventos</li>
+        </ul>
+    </div>
+    <div class="col-md-4">
+        <h5>Segurança e bibliotecas</h5>
+        <ul>
+            <li>ASP.NET Core Identity</li>
+            <li>Autenticação JWT na API</li>
+            <li>NetDevPack (mediador, mensagens e base do domínio)</li>
+            <li>FluentValidation</li>
+            <li>Swagger (Swashbuckle)</li>
+        </ul>
+    </div>
+</div>
