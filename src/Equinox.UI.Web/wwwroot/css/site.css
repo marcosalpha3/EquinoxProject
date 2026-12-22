@@ -1,4 +1,4 @@
-﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
+/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
 a.navbar-brand {
@@ -51,21 +51,160 @@ button.accept-policy {
   line-height: inherit;
 }
 
-/* Sticky footer styles
+/* Footer: stays at the bottom on short pages, follows the content on long ones
 -------------------------------------------------- */
-html {
-  position: relative;
-  min-height: 100%;
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
-body {
-  /* Margin bottom by footer height */
-  margin-bottom: 60px;
+body > .container {
+  flex: 1 0 auto;
 }
+
 .footer {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px; /* Vertically center the text there */
+  margin-top: 3rem;
+  padding: 1.5rem 0;
+  font-size: .875rem;
+  line-height: 1.8;
+  background-color: #f6f8fa;
+}
+
+/* Cards (home and about)
+-------------------------------------------------- */
+.info-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  background-color: #fff;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.info-card:hover,
+.info-card:focus-within {
+  border-color: #1b6ec2;
+  box-shadow: 0 4px 14px rgba(27, 50, 80, .1);
+}
+
+.info-card-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: .75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1c2b3a;
+}
+
+.info-card-title i {
+  width: 1.75rem;
+  color: #1b6ec2;
+}
+
+.info-card p {
+  margin-bottom: 1.25rem;
+  color: #4a5764;
+}
+
+.info-card a {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+/* About page
+-------------------------------------------------- */
+.about {
+  color: #2f3b47;
+}
+
+.about h1,
+.about h2 {
+  font-weight: 600;
+  color: #1c2b3a;
+}
+
+.about h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.5rem;
+}
+
+.about section {
+  margin-top: 3rem;
+}
+
+.about-header {
+  max-width: 46rem;
+  padding-top: 1.5rem;
+}
+
+.about-header h1 {
+  margin-bottom: 1rem;
+  font-size: 2.25rem;
+}
+
+.about-header .lead {
+  font-weight: 400;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  padding-top: 1rem;
+  border-top: 2px solid #1b6ec2;
+  counter-increment: step;
+}
+
+.steps strong {
+  display: block;
+  margin-bottom: .35rem;
+  color: #1c2b3a;
+}
+
+.steps strong::before {
+  content: counter(step) ". ";
+  color: #1b6ec2;
+}
+
+.spec-list {
+  margin: 0;
+  border-top: 1px solid #d8dee4;
+}
+
+.spec-list > div {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid #d8dee4;
+}
+
+.spec-list dt {
+  font-weight: 600;
+  color: #1c2b3a;
+}
+
+.spec-list dd {
+  margin: 0;
+}
+
+@media (max-width: 575.98px) {
+  .about-header h1 {
+    font-size: 1.875rem;
+  }
+
+  .spec-list > div {
+    grid-template-columns: 1fr;
+    gap: .15rem;
+  }
 }
