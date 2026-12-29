@@ -63,7 +63,7 @@ flowchart TB
     IOC -.registra.-> BUS
 ```
 
-**Regra principal:** o domínio (`Equinox.Domain` e `Equinox.Domain.Core`) não depende de nenhuma outra camada. Isso é verificado por testes de arquitetura (ver seção 7). A infraestrutura depende do domínio, e não o contrário, por meio de interfaces como `ICustomerRepository` e `IEventStore`.
+**Regra principal:** o código do domínio (`Equinox.Domain` e `Equinox.Domain.Core`) não usa tipos de nenhuma outra camada. Isso é verificado por testes de arquitetura (ver seção 7). A infraestrutura implementa interfaces do domínio, como `ICustomerRepository` e `IEventStore`. **Exceção no projeto:** o `Equinox.Domain.csproj` referencia o `Equinox.Infra.CrossCutting.Bus`, que é infraestrutura, embora o código do domínio não o use. Os testes não acusam essa referência porque analisam os tipos usados, não o `.csproj`.
 
 ### 2.2 Estrutura dos projetos
 
@@ -349,7 +349,7 @@ Todos os endpoints de escrita exigem `Authorization: Bearer <token>`.
 ## 7. Testes e qualidade
 
 - **`tests/Equinox.Tests.Architecture`**: testes de arquitetura com NetArchTest.Rules. Verificam regras como:
-  - O domínio não depende de outras camadas.
+  - O código do domínio não usa tipos de outras camadas (referências no `.csproj` não são verificadas).
   - Classes base são abstratas.
   - Interfaces começam com `I`.
   - Repositórios têm construtor com parâmetros.
