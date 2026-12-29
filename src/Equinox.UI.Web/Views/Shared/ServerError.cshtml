@@ -1,0 +1,11 @@
+﻿@model Equinox.UI.Web.Models.ErrorViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="error-card">
+    <h1>@Model.Title</h1>
+    <p class="lead">@Model.Message</p>
+    <p class="error-card-request">Código da requisição: @Model.RequestId</p>
+    <a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="Index">Voltar para a página inicial</a>
+</div>

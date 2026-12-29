@@ -1,4 +1,5 @@
-﻿using Equinox.UI.Web.Models;
+﻿using System.Diagnostics;
+using Equinox.UI.Web.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Equinox.UI.Web.Controllers
@@ -23,9 +24,12 @@ namespace Equinox.UI.Web.Controllers
 
             if (id == 500)
             {
-                modelErro.Message = "An error has occurred! Please try again later or contact our support.";
-                modelErro.Title = "An error has occurred!";
+                modelErro.Message = "Não conseguimos concluir a sua solicitação. Tente de novo em instantes.";
+                modelErro.Title = "Algo deu errado";
                 modelErro.ErrorCode = id;
+                modelErro.RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier;
+
+                return View("ServerError", modelErro);
             }
             else if (id == 404)
             {

@@ -208,3 +208,35 @@ body > .container {
     gap: .15rem;
   }
 }
+
+/* Error page (500)
+-------------------------------------------------- */
+.error-card {
+  max-width: 560px;
+  margin: 6rem auto 0;
+  padding: 3rem;
+  text-align: center;
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075);
+}
+
+.error-card h1 {
+  font-size: 2.125rem;
+}
+
+.error-card-request {
+  margin: 1.5rem 0;
+  font-size: .875rem;
+  line-height: 1.8;
+  color: #6c757d;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+  .error-card {
+    margin-top: 2rem;
+    padding: 2rem 1.25rem;
+  }
+}
