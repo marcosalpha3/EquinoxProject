@@ -1,6 +1,6 @@
 # Arquitetura do Equinox
 
-O Equinox é um cadastro de clientes com duas aplicações, um site MVC e uma API REST, que compartilham as mesmas camadas de aplicação, domínio e dados. Tudo é `net9.0`, como mostra o `TargetFramework` de cada `.csproj`.
+O Equinox é um cadastro de clientes com duas aplicações, um site MVC e uma API REST, que compartilham as mesmas camadas de aplicação, domínio e dados. Tudo é `net10.0`, como mostra o `TargetFramework` de cada `.csproj`.
 
 ## Projetos da solution
 
@@ -106,6 +106,5 @@ Este documento vem da leitura do código. A solution compila e os 7 testes de ar
 - **Se a API sobe e funciona em Development:** ela lê a mesma `DefaultConnection` para SQL Server e para SQLite, e os dois formatos costumam ser incompatíveis.
 - **Como criar o banco em SQL Server:** as migrations foram geradas para SQLite. Existe o [GenerateDataBase.sql](../sql/GenerateDataBase.sql), mas não confirmei se ele está atualizado.
 - **Se os tokens dos endpoints prontos do Identity servem:** a API também expõe `/login` e `/register` ([Program.cs](../src/Equinox.Services.Api/Program.cs#L28)), que o Swagger esconde. Não testei se o token de `/login` é aceito em `/customer`.
-- **Se os Dockerfiles funcionam:** os do [site](../src/Equinox.UI.Web/Dockerfile) e da [API](../src/Equinox.Services.Api/Dockerfile) usam imagens .NET 6, e os projetos são `net9.0`.
-- **Qual é a versão pretendida do .NET:** a [home](../src/Equinox.UI.Web/Views/Home/Index.cshtml#L47) e a [página Sobre](../src/Equinox.UI.Web/Views/Home/About.cshtml#L76) anunciam .NET 10. O [AGENTS.md](../AGENTS.md) diz 9.0, o que bate com os `.csproj`.
+- **Se os Dockerfiles funcionam:** os do [site](../src/Equinox.UI.Web/Dockerfile) e da [API](../src/Equinox.Services.Api/Dockerfile) usam imagens .NET 10, como os projetos, mas a compilação delas não foi testada.
 - **Onde está o `setup.sh`:** o [AGENTS.md](../AGENTS.md) descreve os passos dele, mas o arquivo não está no repositório.
