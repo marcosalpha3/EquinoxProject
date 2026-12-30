@@ -1,87 +1,84 @@
-@{
+﻿@{
     ViewData["Title"] = "Sobre";
 }
 
-<h1>Sobre o Equinox Project</h1>
-<p class="lead">
-    O Equinox Project é um projeto open-source de referência para aplicações .NET bem estruturadas.
-    Esta é uma versão de estudo, usada para explorar a arquitetura e evoluir o código com o Claude Code.
-</p>
+<div class="about">
 
-<h2 class="mt-4">Principais funcionalidades</h2>
+<header class="about-header">
+    <h1>Sobre o Equinox Project</h1>
+    <p class="lead">
+        Um projeto open-source que mostra, em um cadastro de clientes, como organizar uma aplicação .NET
+        com DDD, CQRS e Event Sourcing.
+    </p>
+    <p>
+        O projeto original é do <a href="https://github.com/EduardoPires/EquinoxProject" target="_blank" rel="noopener">Eduardo Pires</a>.
+        Esta é uma versão de estudo do Marcos Rodrigues, usada para explorar a arquitetura e evoluir o código com o Claude Code.
+    </p>
+</header>
+
+<section>
+<h2>O que dá para fazer</h2>
 <div class="row">
     <div class="col-md-4 mb-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">Clientes</h5>
-                <p class="card-text">
-                    Cadastro, consulta, edição e exclusão de clientes. Cada alteração gera um evento,
-                    e o histórico completo de mudanças de um cliente pode ser consultado.
-                </p>
-                <a asp-area="" asp-controller="Customer" asp-action="Index" class="card-link">Ver a lista de clientes</a>
-            </div>
+        <div class="info-card">
+            <h3 class="info-card-title"><i class="fas fa-users" aria-hidden="true"></i>Clientes</h3>
+            <p>
+                Consulte os clientes e o histórico de mudanças de cada um, mesmo sem login.
+            </p>
+            <a asp-area="" asp-controller="Customer" asp-action="Index">Ver a lista de clientes</a>
         </div>
     </div>
     <div class="col-md-4 mb-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">API</h5>
-                <p class="card-text">
-                    Os mesmos casos de uso expostos por uma WebAPI protegida por autenticação,
-                    com documentação interativa no Swagger.
-                </p>
-            </div>
+        <div class="info-card">
+            <h3 class="info-card-title"><i class="fas fa-user-shield" aria-hidden="true"></i>Contas e permissões</h3>
+            <p>
+                Para cadastrar, editar ou excluir clientes, é preciso entrar com uma conta que tenha a permissão correspondente.
+            </p>
+            <a asp-area="Identity" asp-page="/Account/Login">Ir para o login</a>
         </div>
     </div>
     <div class="col-md-4 mb-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">Identity</h5>
-                <p class="card-text">
-                    Registro e login de usuários com ASP.NET Identity. Ações como editar ou excluir
-                    clientes dependem das permissões (claims) de quem está logado.
-                </p>
-                <a asp-area="Identity" asp-page="/Account/Login" class="card-link">Ir para o login</a>
-            </div>
+        <div class="info-card">
+            <h3 class="info-card-title"><i class="fas fa-code" aria-hidden="true"></i>API</h3>
+            <p>
+                Use os mesmos casos de uso a partir de outros sistemas. A API é um projeto separado e precisa estar em execução.
+            </p>
+            <a href="https://localhost:5001/swagger" target="_blank" rel="noopener">Abrir a documentação da API</a>
         </div>
     </div>
 </div>
+</section>
 
-<h2>Arquitetura</h2>
-<ul>
-    <li><strong>DDD</strong> — camadas separadas e regras de negócio concentradas no domínio.</li>
-    <li><strong>CQRS</strong> — comandos (escrita) e consultas (leitura) tratados separadamente, despachados por um mediador.</li>
-    <li><strong>Event Sourcing</strong> — os eventos de cada alteração ficam gravados para auditoria e histórico.</li>
-    <li><strong>FluentValidation</strong> — validação dos comandos antes de chegarem ao domínio.</li>
-</ul>
+<section>
+    <h2>O caminho de uma alteração</h2>
+    <p>O que acontece no código quando alguém cadastra ou edita um cliente:</p>
+    <ol class="steps mt-4">
+        <li><strong>Comando</strong> O site ou a API envia o pedido ao domínio por um mediador. As consultas seguem um caminho separado: essa é a ideia do CQRS.</li>
+        <li><strong>Validação</strong> O FluentValidation confere os dados, e o domínio verifica se o e-mail já pertence a outro cliente.</li>
+        <li><strong>Evento</strong> A alteração gera um evento, guardado no Event Store. É dele que vem o histórico do cliente.</li>
+        <li><strong>Gravação</strong> O Entity Framework Core salva o cliente no banco de dados.</li>
+    </ol>
+</section>
 
-<h2 class="mt-4">Tecnologias utilizadas</h2>
 <div class="row">
-    <div class="col-md-4">
-        <h5>Plataforma</h5>
-        <ul>
-            <li>.NET 10</li>
-            <li>ASP.NET Core MVC (este site)</li>
-            <li>ASP.NET Core WebAPI</li>
-            <li>Razor e Bootstrap</li>
-        </ul>
-    </div>
-    <div class="col-md-4">
-        <h5>Dados</h5>
-        <ul>
-            <li>Entity Framework Core 10</li>
-            <li>SQL Server ou SQLite</li>
-            <li>Event Store para o histórico de eventos</li>
-        </ul>
-    </div>
-    <div class="col-md-4">
-        <h5>Segurança e bibliotecas</h5>
-        <ul>
-            <li>ASP.NET Core Identity</li>
-            <li>Autenticação JWT na API</li>
-            <li>NetDevPack (mediador, mensagens e base do domínio)</li>
-            <li>FluentValidation</li>
-            <li>Swagger (Swashbuckle)</li>
-        </ul>
-    </div>
+    <section class="col-lg-6">
+        <h2>Como o código está dividido</h2>
+        <dl class="spec-list">
+            <div><dt>Apresentação</dt><dd>Este site, em ASP.NET Core MVC, e a WebAPI.</dd></div>
+            <div><dt>Aplicação</dt><dd>Recebe os pedidos do site e da API, envia os comandos e faz as consultas.</dd></div>
+            <div><dt>Domínio</dt><dd>Clientes, comandos, eventos e regras de negócio: o centro do DDD.</dd></div>
+            <div><dt>Infraestrutura</dt><dd>Banco de dados, Event Store, mediador, autenticação e injeção de dependência.</dd></div>
+        </dl>
+    </section>
+    <section class="col-lg-6">
+        <h2>Tecnologias</h2>
+        <dl class="spec-list">
+            <div><dt>Plataforma</dt><dd>.NET 10, ASP.NET Core, Razor e Bootstrap</dd></div>
+            <div><dt>Dados</dt><dd>Entity Framework Core 10, com SQL Server ou SQLite</dd></div>
+            <div><dt>Segurança</dt><dd>ASP.NET Core Identity no site e tokens JWT na API</dd></div>
+            <div><dt>Bibliotecas</dt><dd>NetDevPack, FluentValidation e Swagger (Swashbuckle)</dd></div>
+        </dl>
+    </section>
+</div>
+
 </div>

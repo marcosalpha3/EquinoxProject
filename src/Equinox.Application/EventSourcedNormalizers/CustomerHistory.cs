@@ -8,14 +8,11 @@ namespace Equinox.Application.EventSourcedNormalizers
 {
     public static class CustomerHistory
     {
-        public static IList<CustomerHistoryData> HistoryData { get; set; }
-
         public static IList<CustomerHistoryData> ToJavaScriptCustomerHistory(IList<StoredEvent> storedEvents)
         {
-            HistoryData = new List<CustomerHistoryData>();
-            CustomerHistoryDeserializer(storedEvents);
-
-            var sorted = HistoryData.OrderBy(c => c.Timestamp);
+            var sorted = CustomerHistoryDeserializer(storedEvents)
+                .OrderBy(c => c.OccurredOn)
+                .Select(c => c.Data);
             var list = new List<CustomerHistoryData>();
             var last = new CustomerHistoryData();
 
@@ -46,12 +43,15 @@ namespace Equinox.Application.EventSourcedNormalizers
             return list;
         }
 
-        private static void CustomerHistoryDeserializer(IEnumerable<StoredEvent> storedEvents)
+        private static List<(DateTime OccurredOn, CustomerHistoryData Data)> CustomerHistoryDeserializer(IEnumerable<StoredEvent> storedEvents)
         {
+            var historyList = new List<(DateTime OccurredOn, CustomerHistoryData Data)>();
+
             foreach (var e in storedEvents)
             {
                 var historyData = JsonSerializer.Deserialize<CustomerHistoryData>(e.Data);
-                historyData.Timestamp = DateTime.Parse(historyData.Timestamp).ToString("yyyy'-'MM'-'dd' - 'HH':'mm':'ss");
+                var occurredOn = DateTime.Parse(historyData.Timestamp);
+                historyData.Timestamp = occurredOn.ToString("yyyy'-'MM'-'dd' - 'HH':'mm':'ss");
 
                 switch (e.MessageType)
                 {
@@ -73,8 +73,10 @@ namespace Equinox.Application.EventSourcedNormalizers
                         break;
 
                 }
-                HistoryData.Add(historyData);
+                historyList.Add((occurredOn, historyData));
             }
+
+            return historyList;
         }
     }
 }
