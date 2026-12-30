@@ -1,6 +1,6 @@
 # Equinox Project: arquitetura e funcionamento
 
-O Equinox é uma aplicação de referência em .NET 9 que implementa um cadastro de clientes com DDD, CQRS, eventos de domínio e um histórico de alterações. O cadastro é simples de propósito: o interesse está na organização do código.
+O Equinox é uma aplicação de referência em .NET 10 que implementa um cadastro de clientes com DDD, CQRS, eventos de domínio e um histórico de alterações. O cadastro é simples de propósito: o interesse está na organização do código.
 
 - **Parte 1, Arquitetura:** como o código está dividido e quem depende de quem.
 - **Parte 2, Funcionamento:** o que acontece em cada operação e como executar.
@@ -137,7 +137,7 @@ As migrations são de SQLite. Para SQL Server existe o script `sql/GenerateDataB
 
 ## 1.7 Tecnologias
 
-.NET 9, ASP.NET Core, EF Core 9.0.3, ASP.NET Core Identity, NetDevPack 8.0.2, FluentValidation 11.11, Swashbuckle 8.1, Newtonsoft.Json 13, Bootstrap 4.3.1, jQuery 3.5.1, xUnit 2.9 e NetArchTest 1.3.
+.NET 10, ASP.NET Core, EF Core 10.0.16, ASP.NET Core Identity, NetDevPack 8.0.2, FluentValidation 11.11, Swashbuckle 8.1, Newtonsoft.Json 13, Bootstrap 4.3.1, jQuery 3.5.1, xUnit 2.9 e NetArchTest 1.3.
 
 ---
 
@@ -249,7 +249,7 @@ Todos os formulários exigem token antifalsificação (`AutoValidateAntiforgeryT
 
 ## 2.7 Como executar
 
-**Site** (só precisa do SDK do .NET 9):
+**Site** (só precisa do SDK do .NET 10):
 
 ```bash
 dotnet run --project src/Equinox.UI.Web
@@ -305,13 +305,13 @@ São 7 testes, todos de arquitetura, e todos passam. **Não há testes de regra 
 
 **5. As duas aplicações falham em Production com a configuração do repositório.** A API nem inicia, porque falta `AppSettings` (`NullReferenceException` em `AspNetIdentityConfig.cs:85`). O site inicia, mas a página inicial responde 500, porque faltam as chaves do Facebook. Também não há connection string para esse ambiente. *Confirmado.*
 
-**6. Os Dockerfiles não acompanham o projeto.** Usam imagens do .NET 6 com código `net9.0`, e o do site copia de `Equinox.UI.Web/`, sem o prefixo `src/`. *Por leitura.*
+**6. O Dockerfile do site não acompanha o projeto.** Copia de `Equinox.UI.Web/`, sem o prefixo `src/`. As imagens dos dois Dockerfiles já são do .NET 10, mas a compilação delas não foi testada. *Por leitura.*
 
 **7. O histórico pode sair fora de ordem.** A ordenação usa a data em texto, com precisão de segundos (`CustomerHistory.cs:18` e `54`), e a consulta não tem `ORDER BY`. No SQL Server, uma exclusão apareceu antes do cadastro feito no mesmo segundo. *Confirmado.*
 
 ## Segurança e dados
 
-**8. Pacotes com vulnerabilidades conhecidas.** O build alerta sobre `System.Security.Cryptography.Xml` 9.0.3 (gravidade alta) e `System.Security.Cryptography.Pkcs` 9.0.3 (alta e moderada), ambos em `Equinox.Infra.Data.csproj`. *Confirmado.*
+**8. Pacotes com vulnerabilidades conhecidas.** O build alerta sobre `Microsoft.Bcl.Cryptography` 10.0.2 (gravidade alta), que vem do SqlClient e do JwtBearer, e sobre `NuGet.Packaging` e `NuGet.Protocol` 6.12.1 (baixa), que vêm do `Microsoft.VisualStudio.Web.CodeGeneration.Design`. *Confirmado.*
 
 **9. A chave do JWT está no repositório**, nos `appsettings` de Development, Staging e Testing. Em ambientes reais, use variáveis de ambiente ou um cofre de segredos.
 
@@ -323,7 +323,7 @@ São 7 testes, todos de arquitetura, e todos passam. **Não há testes de regra 
 
 ## Consistência
 
-**13. O site anuncia .NET 10 e EF Core 10** (`About.cshtml:76-77`, `Index.cshtml:47` e `51`), mas todos os projetos são `net9.0` com EF Core 9.0.3.
+**13. Versão anunciada no site.** Resolvido: o site anuncia .NET 10 e EF Core 10, e os projetos usam essas versões.
 
 **14. Limites de nome diferentes:** 150 no comando, 100 no ViewModel e no banco.
 

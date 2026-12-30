@@ -2,7 +2,7 @@
 
 Documentação técnica do projeto Equinox, uma aplicação de referência em .NET que implementa DDD, CQRS, Event Sourcing (parcial), injeção de dependência nativa e autenticação com ASP.NET Identity e JWT.
 
-> Base da análise: código-fonte em `src/`, testes em `tests/` e configuração em `.github/workflows/`. Todos os `csproj` estão em **net9.0**.
+> Base da análise: código-fonte em `src/`, testes em `tests/` e configuração em `.github/workflows/`. Todos os `csproj` estão em **net10.0**.
 
 ---
 
@@ -368,7 +368,7 @@ Estes itens não impedem a execução, mas merecem revisão:
 4. **Unicidade de e-mail só na aplicação.** A verificação é feita por `GetByEmail` antes do insert. Sem índice único no banco, duas requisições simultâneas podem cadastrar o mesmo e-mail.
 5. **Segredo JWT versionado.** `appsettings.Development.json` contém `SecretKey`. Mover para segredos de usuário ou variáveis de ambiente.
 6. **Eventos sem efeito.** `CustomerEventHandler` está vazio. É o ponto para e-mails de boas-vindas, notificações etc.
-7. **Versão de framework.** O código está em .NET 9. O commit mais recente (`6b54237`) atualizou textos do site para ".NET 10", mas os `csproj` ainda são `net9.0`. Verifique se a menção está correta.
+7. **Versão de framework.** Resolvido: os `csproj` estão em `net10.0`, como o site anuncia. Veja [migracao-net10.md](migracao-net10.md).
 8. **CORS aberto.** A API aceita qualquer origem, cabeçalho e método (`AllowAnyOrigin`). Restrinja em produção.
 9. **Login de teste em seed.** A UI cria um usuário `teste@teste.com` com claims de escrita e remoção em Development. Não deve existir em ambientes reais.
 

@@ -4,12 +4,50 @@ Decisões de 29/12/2026 sobre as 12 melhorias levantadas na revisão geral do pr
 
 | Decisão | Itens |
 |---|---|
+| **Prioridade máxima na próxima leva** | 9 |
 | Aceitas | 1, 2 e 3 |
 | Adiadas para depois da migração do .NET | 4, 5 e 6 |
-| Adiadas sem prazo | 7, 8 e 9 |
+| Adiadas sem prazo | 7 e 8 |
 | Recusadas | 10, 11 e 12 |
 
 Os achados vêm da leitura do código, exceto o item 7, conferido no NuGet. Os itens 2, 4, 6 e 9 já constavam como reproduzidos em [DOCUMENTACAO-DO-PROJETO.md](DOCUMENTACAO-DO-PROJETO.md).
+
+## Prioridade máxima: próxima leva
+
+### 9. A API não funciona em Development
+
+Estava adiado sem prazo. Em 30/12/2026, passou a ser o primeiro item da próxima leva de correções. **Situação: aberto.**
+
+São duas causas independentes. Corrigir só uma não basta.
+
+| | Causa A: falta o banco | Causa B: provedores misturados |
+|---|---|---|
+| Sintoma | `GET /customer` responde 500 | `POST /account/new` responde 500, e o login também falha |
+| Mensagem | `Cannot open database "Equinox" requested by the login` | `Connection string keyword 'server' is not supported` |
+| Origem | A API não cria o banco: é preciso executar `sql/GenerateDataBase.sql` | Em Development, o Identity usa SQLite, mas a connection string é de SQL Server |
+| Onde | `src/Equinox.Services.Api/Configurations/DatabaseConfig.cs:13` e `:16` | `src/Equinox.Infra.CrossCutting.Identity/Configuration/AspNetIdentityConfig.cs:42` a `:46` |
+| Como foi confirmada | Log da API em 30/12/2026, em .NET 10 | Teste registrado no item 4 de [DOCUMENTACAO-DO-PROJETO.md](DOCUMENTACAO-DO-PROJETO.md); não repetido em .NET 10 |
+
+A migração para o .NET 10 não causou o problema. Em Staging, com um banco criado pelo script, conta, login, permissões e cadastro de clientes funcionaram em .NET 9 e em .NET 10.
+
+**Reproduzir:** suba a API em Development, sem o banco `Equinox`, e chame `GET /customer` e `POST /account/new`.
+
+**Correção proposta:**
+
+1. Fazer a API usar SQL Server nos três contextos, em qualquer ambiente. O site continua com SQLite em Development. Como `AddIdentityDbContext` é comum aos dois, a escolha do provedor precisa vir de cada aplicação.
+2. Criar o banco local com `sql/GenerateDataBase.sql`, que já inclui as tabelas do Identity, e deixar esse passo claro nas instruções de execução.
+
+**Risco:** médio, porque o código do Identity é comum ao site.
+
+**Pronto quando:**
+
+- [ ] Em Development, a API cria conta, devolve o token e responde 200 em `GET /customer`.
+- [ ] `POST /customer` responde 401 sem token e 403 sem permissão, e grava com a permissão `Write`.
+- [ ] O site continua funcionando com SQLite em Development, com login e cadastro.
+- [ ] A build e os 7 testes de arquitetura passam.
+- [ ] O `CLAUDE.md` e o item 4 de `DOCUMENTACAO-DO-PROJETO.md` refletem a correção.
+
+**Até lá:** execute o script e suba a API em Staging, como descrito na seção 2.7 de [DOCUMENTACAO-DO-PROJETO.md](DOCUMENTACAO-DO-PROJETO.md).
 
 ## Aceitas
 
@@ -33,7 +71,6 @@ Os achados vêm da leitura do código, exceto o item 7, conferido no NuGet. Os i
 |---|---|---|---|---|---|
 | 7 | `src/Equinox.Infra.Data/Equinox.Infra.Data.csproj:16-17` | `System.Security.Cryptography.Pkcs` e `.Xml` 9.0.3 têm alertas de gravidade alta. O SQLite nativo, transitivo, também. | Atualizar para versões corrigidas. | Baixo a médio | Remove alertas conhecidos |
 | 8 | `tests/Equinox.Tests.Architecture/DomainTests.cs:9` | Só há testes de arquitetura, nenhum de regra de negócio. | Testar handler, validações e histórico com xUnit e um repositório falso. | Baixo, mas trabalhoso | Segurança para mudar o código |
-| 9 | `src/Equinox.Infra.CrossCutting.Identity/Configuration/AspNetIdentityConfig.cs:42`; `src/Equinox.Services.Api/Configurations/DatabaseConfig.cs:13` | Em Development, a API usa SQLite no Identity e SQL Server nos clientes, com a mesma connection string. O login falha. | Usar um único provedor por aplicação nos três contextos. | Médio: o código é comum ao site | API utilizável em Development |
 
 ## Recusadas
 
