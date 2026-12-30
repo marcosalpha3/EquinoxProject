@@ -115,17 +115,29 @@ namespace Equinox.Infra.CrossCutting.Identity.Configuration
         {
             if (builder == null) throw new ArgumentNullException(nameof(builder));
 
-            builder.Services.AddAuthentication()
-                .AddFacebook(o =>
+            var authentication = builder.Services.AddAuthentication();
+
+            var facebookAppId = builder.Configuration["Authentication:Facebook:AppId"];
+            var facebookAppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
+            if (!string.IsNullOrWhiteSpace(facebookAppId) && !string.IsNullOrWhiteSpace(facebookAppSecret))
+            {
+                authentication.AddFacebook(o =>
                 {
-                    o.AppId = builder.Configuration["Authentication:Facebook:AppId"];
-                    o.AppSecret = builder.Configuration["Authentication:Facebook:AppSecret"];
-                })
-                .AddGoogle(googleOptions =>
-                {
-                    googleOptions.ClientId = builder.Configuration["Authentication:Google:ClientId"];
-                    googleOptions.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+                    o.AppId = facebookAppId;
+                    o.AppSecret = facebookAppSecret;
                 });
+            }
+
+            var googleClientId = builder.Configuration["Authentication:Google:ClientId"];
+            var googleClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
+            if (!string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(googleClientSecret))
+            {
+                authentication.AddGoogle(o =>
+                {
+                    o.ClientId = googleClientId;
+                    o.ClientSecret = googleClientSecret;
+                });
+            }
 
             return builder;
         }
